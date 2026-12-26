@@ -3,6 +3,10 @@ const mobileMenu = document.querySelector(".mobile-menu");
 const yearNode = document.getElementById("year");
 const themeButtons = document.querySelectorAll(".theme-toggle");
 const langSelects = document.querySelectorAll(".lang-switch");
+const screenButtons = document.querySelectorAll(".phone-mockup");
+const imageLightbox = document.querySelector(".image-lightbox");
+const lightboxImage = imageLightbox?.querySelector(".image-lightbox-image");
+const lightboxClose = imageLightbox?.querySelector(".image-lightbox-close");
 
 const translations = {
   en: {
@@ -65,6 +69,11 @@ const translations = {
     "projects.phoneSub": "Maintenance tracking",
     "projects.maintenance": "Maintenance",
     "projects.upToDate": "Up to date",
+    "projects.openScreenshot": "Open screenshot full size",
+    "projects.previewLabel": "Enlarged LOTOTY screenshot",
+    "projects.closePreview": "Close enlarged screenshot",
+    "projects.welcomeAlt": "LOTOTY welcome screen with sign-in and registration",
+    "projects.homeAlt": "LOTOTY home screen prompting the user to add their first car",
     "projects.kicker": "Car Maintenance & Management",
     "projects.heading": "A mobile companion for smarter vehicle ownership.",
     "projects.description":
@@ -151,6 +160,13 @@ const translations = {
     "projects.phoneSub": "Suivi de maintenance",
     "projects.maintenance": "Maintenance",
     "projects.upToDate": "À jour",
+    "projects.openScreenshot": "Agrandir la capture d’écran",
+    "projects.previewLabel": "Capture d’écran LOTOTY agrandie",
+    "projects.closePreview": "Fermer l’aperçu agrandi",
+    "projects.welcomeAlt":
+      "Écran de bienvenue de LOTOTY avec connexion et inscription",
+    "projects.homeAlt":
+      "Écran d’accueil de LOTOTY invitant à ajouter une première voiture",
     "projects.kicker": "Maintenance & Gestion Automobile",
     "projects.heading":
       "Un compagnon mobile pour une meilleure gestion automobile.",
@@ -237,6 +253,11 @@ const translations = {
     "projects.phoneSub": "تتبع الصيانة",
     "projects.maintenance": "الصيانة",
     "projects.upToDate": "محدث",
+    "projects.openScreenshot": "عرض لقطة الشاشة بالحجم الكامل",
+    "projects.previewLabel": "لقطة شاشة LOTOTY مكبرة",
+    "projects.closePreview": "إغلاق لقطة الشاشة المكبرة",
+    "projects.welcomeAlt": "شاشة ترحيب LOTOTY مع تسجيل الدخول وإنشاء حساب",
+    "projects.homeAlt": "شاشة LOTOTY الرئيسية التي تطلب إضافة أول سيارة",
     "projects.kicker": "إدارة وصيانة السيارات",
     "projects.heading": "مساعد mobile أكثر ذكاءً لإدارة السيارة.",
     "projects.description":
@@ -297,6 +318,20 @@ function applyLanguage() {
     }
   });
 
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    const key = element.dataset.i18nAriaLabel;
+    if (translations[current][key]) {
+      element.setAttribute("aria-label", translations[current][key]);
+    }
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+    const key = element.dataset.i18nAlt;
+    if (translations[current][key]) {
+      element.setAttribute("alt", translations[current][key]);
+    }
+  });
+
   langSelects.forEach((select) => {
     select.value = current;
   });
@@ -334,6 +369,25 @@ langSelects.forEach((select) => {
     localStorage.setItem("portfolio-language", nextLanguage);
     applyLanguage();
   });
+});
+
+screenButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const image = button.querySelector("img");
+    if (!image || !imageLightbox || !lightboxImage) return;
+
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+    imageLightbox.showModal();
+  });
+});
+
+lightboxClose?.addEventListener("click", () => imageLightbox.close());
+imageLightbox?.addEventListener("click", (event) => {
+  if (event.target === imageLightbox) imageLightbox.close();
+});
+imageLightbox?.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") imageLightbox.close();
 });
 
 if (yearNode) yearNode.textContent = new Date().getFullYear();

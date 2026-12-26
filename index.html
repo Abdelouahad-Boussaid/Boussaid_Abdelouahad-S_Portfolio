@@ -303,32 +303,31 @@
         </div>
         <article class="project-feature">
           <div class="project-visual">
-            <div class="phone-mockup">
-              <div class="phone-notch"></div>
-              <div class="phone-screen">
-                <div class="mini-top">
-                  <span>LOTOTY</span><i class="bi bi-bell"></i>
-                </div>
-                <div class="mini-title" data-i18n="projects.phoneTitle">
-                  My vehicles
-                </div>
-                <div class="mini-car-card">
-                  <div class="mini-car-art">
-                    <i class="bi bi-car-front-fill"></i>
-                  </div>
-                  <div>
-                    <strong>My Car</strong
-                    ><small data-i18n="projects.phoneSub"
-                      >Maintenance tracking</small
-                    >
-                  </div>
-                </div>
-                <div class="mini-stat">
-                  <span data-i18n="projects.maintenance">Maintenance</span
-                  ><strong data-i18n="projects.upToDate">Up to date</strong>
-                </div>
-                <div class="mini-bars"><i></i><i></i><i></i><i></i></div>
-              </div>
+            <div class="project-screens">
+              <button
+                class="phone-mockup"
+                type="button"
+                data-i18n-aria-label="projects.openScreenshot"
+              >
+                <img
+                  src="assets/images/2108.jpg"
+                  alt="LOTOTY welcome screen with sign-in and registration"
+                  data-i18n-alt="projects.welcomeAlt"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="phone-mockup"
+                type="button"
+                data-i18n-aria-label="projects.openScreenshot"
+              >
+                <img
+                  src="assets/images/2109.jpg"
+                  alt="LOTOTY home screen prompting the user to add their first car"
+                  data-i18n-alt="projects.homeAlt"
+                  loading="lazy"
+                />
+              </button>
             </div>
           </div>
           <div class="project-content">
@@ -478,6 +477,22 @@
         </div>
       </section>
     </main>
+
+    <dialog
+      class="image-lightbox"
+      aria-label="Enlarged LOTOTY screenshot"
+      data-i18n-aria-label="projects.previewLabel"
+    >
+      <button
+        class="image-lightbox-close"
+        type="button"
+        aria-label="Close enlarged screenshot"
+        data-i18n-aria-label="projects.closePreview"
+      >
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+      <img class="image-lightbox-image" alt="" />
+    </dialog>
 
     <footer class="footer section-shell">
       <span>© <span id="year"></span> Boussaid Abdelouahad</span>
